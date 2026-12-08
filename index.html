@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة التحسين والتطوير المدرسية (2026) | تربية الأجيال الأهلية المتوسطة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        heading: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            green: '#064e3b',
+                            emerald: '#047857',
+                            gold: '#b45309',
+                            goldLight: '#fef3c7',
+                            goldAccent: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #064e3b;
+            border: 3px solid #f59e0b;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 999px;
+        }
+
+        /* Print Optimization */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                font-size: 10pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            header {
+                background: #064e3b !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .badge-print {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .page-break-inside-avoid {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-700 selection:text-white">
+
+    <!-- Top Sticky Bar -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#064e3b] to-[#047857] border border-amber-400/50 flex items-center justify-center text-amber-300 shadow">
+                        <i class="fa-solid fa-compass-drafting text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-slate-800 text-sm sm:text-base block leading-tight">خطة التحسين والتطوير المدرسية</span>
+                        <span class="text-xs text-slate-500">تربية الأجيال الأهلية المتوسطة • 60350-S</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-1 text-sm font-medium">
+                    <a href="#gap-dashboard" class="px-3 py-2 rounded-lg text-slate-600 hover:text-[#064e3b] hover:bg-emerald-50 transition">تحليل الفجوة</a>
+                    <a href="#tracks" class="px-3 py-2 rounded-lg text-slate-600 hover:text-[#064e3b] hover:bg-emerald-50 transition">المسارات الأربعة</a>
+                    <a href="#simulator" class="px-3 py-2 rounded-lg text-slate-600 hover:text-[#064e3b] hover:bg-emerald-50 transition">محاكي الأداء</a>
+                    <a href="#action-matrix" class="px-3 py-2 rounded-lg text-slate-600 hover:text-[#064e3b] hover:bg-emerald-50 transition">مصفوفة الخطة التنفيذية</a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="resetProgress()" title="إعادة ضبط حالات التنفيذ" class="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-sm transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#064e3b] hover:bg-[#047857] text-white text-sm font-bold shadow-sm border border-amber-400/30 transition cursor-pointer">
+                        <i class="fa-solid fa-print text-amber-300"></i>
+                        <span class="hidden sm:inline">طباعة الخطة للاعتماد</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="relative bg-gradient-to-l from-[#064e3b] via-[#065f46] to-[#022c22] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="islamic-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+                        <path d="M24 0L48 24L24 48L0 24Z" fill="none" stroke="#fbbf24" stroke-width="0.8"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#islamic-grid)"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-amber-400/30 text-amber-200 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-award text-amber-400"></i>
+                        <span>بناءً على نتائج التقويم المدرسي الذاتي (الدورة الثانية - 2026) | هيئة تقويم التعليم والتدريب</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-heading font-extrabold leading-snug">
+                        خطة التحسين والتطوير المدرسية (2026)
+                    </h1>
+                    <p class="text-emerald-100 text-sm sm:text-base font-medium flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span><strong class="text-white">المدرسة:</strong> تربية الأجيال الأهلية المتوسطة (بنين)</span>
+                        <span class="text-amber-400">•</span>
+                        <span><strong class="text-white">الرقم الوزاري:</strong> 60350-S</span>
+                        <span class="text-amber-400">•</span>
+                        <span><strong class="text-white">التعليم:</strong> الإدارة العامة للتعليم بالمنطقة الشرقية</span>
+                    </p>
+                </div>
+
+                <!-- Target Transition Card -->
+                <div class="bg-white/10 backdrop-blur-md border border-amber-400/40 rounded-2xl p-5 flex items-center gap-4 shrink-0">
+                    <div class="text-center px-3">
+                        <span class="text-xs text-emerald-200 block">الوضع الحالي</span>
+                        <span class="text-2xl sm:text-3xl font-heading font-extrabold text-white">88%</span>
+                        <span class="block text-[11px] px-2 py-0.5 rounded-full bg-sky-500/30 text-sky-200 mt-1">التقدم</span>
+                    </div>
+                    <div class="flex flex-col items-center text-amber-400">
+                        <span class="text-[11px] font-bold mb-1">+2% فأكثر</span>
+                        <i class="fa-solid fa-arrow-left-long text-2xl"></i>
+                    </div>
+                    <div class="text-center px-3 bg-amber-500/20 rounded-xl py-2 border border-amber-400/40">
+                        <span class="text-xs text-amber-200 block">المستهدف العام</span>
+                        <span class="text-2xl sm:text-3xl font-heading font-extrabold text-amber-300">91.5%+</span>
+                        <span class="block text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/40 text-emerald-100 mt-1">التميز</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Section 1: Gap Analysis Dashboard -->
+        <section id="gap-dashboard" class="space-y-5 page-break-inside-avoid">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-7 rounded-full bg-amber-500"></span>
+                    <h2 class="text-xl sm:text-2xl font-heading font-bold text-slate-800">لوحة تشخيص الفجوة ومسار الوصول إلى "التميز"</h2>
+                </div>
+                <div id="overall-execution-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-list-check text-emerald-600"></i>
+                    <span>نسبة إنجاز مبادرات الخطة: <span id="completion-rate-text">0%</span></span>
+                </div>
+            </div>
+
+            <!-- Strategic Diagnosis Insight Box -->
+            <div class="bg-gradient-to-l from-amber-50 via-white to-emerald-50 border border-amber-200/80 rounded-2xl p-5 shadow-sm">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-bullseye text-2xl"></i>
+                    </div>
+                    <div class="space-y-1 flex-1">
+                        <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                            التشخيص الاستراتيجي لنتائج التقرير: لماذا حصلت المدرسة على 88% رغم تميز 3 مجالات؟
+                        </h3>
+                        <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">
+                            حققت المدرسة مستوى <strong class="text-emerald-700">التميز (94.25% - 98.25%)</strong> في مجالات <strong>التعليم والتعلم، البيئة المدرسية، والإدارة المدرسية</strong>، إلا أن انخفاض مجال <strong class="text-orange-700">نواتج التعلم (67.25%)</strong> وتحديداً معيار <strong class="text-orange-700">التحصيل التعليمي (59.75%)</strong> في الاختبارات الوطنية (نافس) حال دون بلوغ عتبة التميز (90%). لذا تتركز <strong>80% من جهود التحسين</strong> على رفع نواتج التعلم في القراءة والرياضيات والعلوم، إلى جانب رفع مؤشر <strong>الرخصة المهنية (75.25%)</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Key Gap Metric Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500">الأداء العام للمدرسة</span>
+                        <span class="badge-print px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">فجوة 2% للتميز</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-3xl font-heading font-extrabold text-slate-800">88%</span>
+                        <span class="text-xs font-bold text-emerald-700"><i class="fa-solid fa-arrow-up"></i> المستهدف 91.5%+</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-sky-600 h-2 rounded-full" style="width: 88%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2">الانتقال من نطاق التقدم إلى التميز</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-orange-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-orange-800">مجال نواتج التعلم</span>
+                        <span class="badge-print px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800">أولوية قصوى</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-3xl font-heading font-extrabold text-orange-600">67.25%</span>
+                        <span class="text-xs font-bold text-emerald-700"><i class="fa-solid fa-arrow-up"></i> المستهدف 86%+</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-orange-500 h-2 rounded-full" style="width: 67.25%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2">المحرك الرئيسي لرفع تصنيف المدرسة</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-red-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-red-800">معيار التحصيل التعليمي</span>
+                        <span class="badge-print px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">الأكثر انخفاضاً</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-3xl font-heading font-extrabold text-red-600">59.75%</span>
+                        <span class="text-xs font-bold text-emerald-700"><i class="fa-solid fa-arrow-up"></i> المستهدف 82.3%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-red-500 h-2 rounded-full" style="width: 59.75%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2">القراءة 52.5% • الرياضيات 62.7% • العلوم 64.5%</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-5 border border-sky-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-sky-800">مؤشر الرخصة المهنية</span>
+                        <span class="badge-print px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">أولوية عالية</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-3xl font-heading font-extrabold text-sky-700">75.25%</span>
+                        <span class="text-xs font-bold text-emerald-700"><i class="fa-solid fa-arrow-up"></i> المستهدف 92%+</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-sky-600 h-2 rounded-full" style="width: 75.25%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2">المؤشر الوحيد خارج التميز في الإدارة المدرسية</p>
+                </div>
+            </div>
+
+            <!-- Comparison Chart -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg">مقارنة نسب المؤشرات المستهدفة بالتحسين (الوضع الحالي مقابل المستهدف)</h3>
+                        <p class="text-xs text-slate-500">توضيح الفجوة الرقمية المطلوب ردمها في المؤشرات الأربعة ذات الأولوية</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs font-bold">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> الوضع الحالي (2026)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-700"></span> المستهدف بالخطة</span>
+                    </div>
+                </div>
+                <div class="h-64 sm:h-72 w-full">
+                    <canvas id="gapComparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Four Priority Tracks -->
+        <section id="tracks" class="space-y-5 page-break-inside-avoid">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2 h-7 rounded-full bg-[#064e3b]"></span>
+                <h2 class="text-xl sm:text-2xl font-heading font-bold text-slate-800">المسارات الأربعة للمبادرات والبرامج التطويرية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Track 1: Urgent Priority -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-orange-500 shadow-sm border-x border-b border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">المسار الأول • الأولوية القصوى (عاجل)</span>
+                        <span class="text-xs font-bold text-slate-400">مستوى الانطلاق (50% - 74%)</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">مبادرات رفع التحصيل التعليمي في الاختبارات الوطنية (نافس)</h3>
+                    <div class="space-y-2.5">
+                        <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center justify-between text-xs sm:text-sm">
+                            <div>
+                                <span class="font-bold text-slate-800 block">1. مبادرة "اقرأ وارتقِ" (القراءة 3-1-1-1)</span>
+                                <span class="text-slate-500 text-xs">رفع مهارات الفهم القرائي والاستيعاب</span>
+                            </div>
+                            <div class="text-left font-heading font-extrabold">
+                                <span class="text-orange-600">52.55%</span>
+                                <i class="fa-solid fa-arrow-left mx-1 text-slate-400 text-xs"></i>
+                                <span class="text-emerald-700">80%+</span>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center justify-between text-xs sm:text-sm">
+                            <div>
+                                <span class="font-bold text-slate-800 block">2. مبادرة "أولمبياد المهارات الرياضية" (الرياضيات 3-1-1-2)</span>
+                                <span class="text-slate-500 text-xs">تنمية التفكير الرياضي وحل المسائل</span>
+                            </div>
+                            <div class="text-left font-heading font-extrabold">
+                                <span class="text-orange-600">62.75%</span>
+                                <i class="fa-solid fa-arrow-left mx-1 text-slate-400 text-xs"></i>
+                                <span class="text-emerald-700">82%+</span>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center justify-between text-xs sm:text-sm">
+                            <div>
+                                <span class="font-bold text-slate-800 block">3. مبادرة "المستكشف العلمي" (العلوم 3-1-1-3)</span>
+                                <span class="text-slate-500 text-xs">الاستقصاء العلمي والتطبيقات العملية</span>
+                            </div>
+                            <div class="text-left font-heading font-extrabold">
+                                <span class="text-orange-600">64.46%</span>
+                                <i class="fa-solid fa-arrow-left mx-1 text-slate-400 text-xs"></i>
+                                <span class="text-emerald-700">85%+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 2: High Priority -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-sky-600 shadow-sm border-x border-b border-slate-200 flex flex-col justify-between space-y-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">المسار الثاني • الأولوية العالية</span>
+                            <span class="text-xs font-bold text-slate-400">مستوى التقدم (75% - 89%)</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900">مبادرة التأهيل والتمكين للرخصة المهنية للكادر التعليمي</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            يستهدف المؤشر <strong>(1-4-1-4)</strong> رفع نسبة المعلمين الحاصلين على الرخصة المهنية وتدرجهم إلى رتب (معلم متقدم ومعلم خبير) لرفع كفاءة الأداء الصفي وانعكاسه المباشر على نواتج التعلم.
+                        </p>
+                        <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-between">
+                            <span class="font-bold text-sky-950 text-sm">مؤشر الرخصة المهنية (1-4-1-4)</span>
+                            <div class="font-heading font-extrabold text-base">
+                                <span class="text-sky-700">75.25%</span>
+                                <i class="fa-solid fa-arrow-left mx-1.5 text-slate-400 text-xs"></i>
+                                <span class="text-emerald-700">92%+</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <i class="fa-solid fa-lightbulb text-amber-500 ml-1"></i>
+                        <strong>الأثر المتوقع:</strong> استكمال نسبة التميز 100% في جميع مؤشرات مجال الإدارة المدرسية الـ 19.
+                    </div>
+                </div>
+
+                <!-- Track 3: Excellence Sustainability (90% - 99.5%) -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-emerald-600 shadow-sm border-x border-b border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">المسار الثالث • استدامة التميز المؤسسي</span>
+                        <span class="text-xs font-bold text-emerald-700">31 مؤشراً (90% - 99.5%)</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">حوكمة وتوثيق الممارسات المتميزة في المجالات الثلاثة</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        تتمتع المدرسة برصيد استثنائي في <strong>التعليم والتعلم (98.25%)</strong>، <strong>البيئة المدرسية (97.75%)</strong>، و<strong>الإدارة المدرسية (94.25%)</strong>. يركز هذا المسار على توثيق الممارسات النوعية وتحويلها إلى أدلة إجرائية مستدامة استعداداً للتقويم الخارجي.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="text-[11px] bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg font-bold border border-emerald-200">الانضباط المدرسي 99.5%</span>
+                        <span class="text-[11px] bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg font-bold border border-emerald-200">التقنية الرقمية 99.25%</span>
+                        <span class="text-[11px] bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg font-bold border border-emerald-200">تقويم نواتج التعلم 99.5%</span>
+                    </div>
+                </div>
+
+                <!-- Track 4: Benchmark Model (100%) -->
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-amber-500 shadow-sm border-x border-b border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">المسار الرابع • نموذج المقارنة المرجعية</span>
+                        <span class="text-xs font-bold text-amber-700">100% تحقق كامل</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">تعميم تجربة التميز الكامل في النظافة المدرسية (4-2-1-3)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        حقق مؤشر <strong>متابعة نظافة المبنى المدرسي وجميع مرافقه بشكل مستمر (4-2-1-3)</strong> نسبة <strong>100%</strong>، إلى جانب <strong>الأمن والسلامة (98.5%)</strong>. يُعتمد هذا النموذج كمعيار تشغيلي لتبادل الخبرات مع مدارس المنطقة الشرقية.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="text-[11px] bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg font-bold border border-amber-200">النظافة والصيانة الدورية</span>
+                        <span class="text-[11px] bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg font-bold border border-amber-200">مبادرات التطوع الطلابي البيئي</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive What-If Performance Simulator -->
+        <section id="simulator" class="bg-gradient-to-br from-[#064e3b] to-[#022c22] text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-amber-400/30 no-print">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/15">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-2">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>أداة دعم القرار لمدير المدرسة وفريق التميز</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-heading font-extrabold">حاسبة محاكاة الأداء العام (What-If Simulator)</h2>
+                    <p class="text-emerald-100 text-xs sm:text-sm mt-1">
+                        حرّك المؤشرات المستهدفة أدناه لمحاكاة أثر خطة التحسين على معدل <strong>نواتج التعلم</strong> و<strong>الأداء العام للمدرسة</strong> والوصول إلى نطاق <strong>التميز (90%+)</strong>.
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="applyTargetPreset()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer shadow">
+                        <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> تطبيق مستهدفات الخطة
+                    </button>
+                    <button onclick="resetSimulator()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                        الوضع الحالي (88%)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-center">
+                <!-- Sliders (7 Cols) -->
+                <div class="lg:col-span-7 space-y-5 bg-white/5 p-5 rounded-2xl border border-white/10">
+                    <!-- Slider 1: Reading -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                            <span>3-1-1-1 التحصيل في القراءة (الحالي: 52.55%)</span>
+                            <span id="sim-val-read" class="text-amber-300 font-heading text-base">80%</span>
+                        </div>
+                        <input type="range" id="sim-read" min="52.55" max="100" step="0.5" value="80" oninput="updateSimulator()">
+                    </div>
+
+                    <!-- Slider 2: Math -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                            <span>3-1-1-2 التحصيل في الرياضيات (الحالي: 62.75%)</span>
+                            <span id="sim-val-math" class="text-amber-300 font-heading text-base">82%</span>
+                        </div>
+                        <input type="range" id="sim-math" min="62.75" max="100" step="0.5" value="82" oninput="updateSimulator()">
+                    </div>
+
+                    <!-- Slider 3: Science -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                            <span>3-1-1-3 التحصيل في العلوم (الحالي: 64.46%)</span>
+                            <span id="sim-val-sci" class="text-amber-300 font-heading text-base">85%</span>
+                        </div>
+                        <input type="range" id="sim-sci" min="64.46" max="100" step="0.5" value="85" oninput="updateSimulator()">
+                    </div>
+
+                    <!-- Slider 4: License -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                            <span>1-4-1-4 الرخصة المهنية للكادر (الحالي: 75.25%)</span>
+                            <span id="sim-val-lic" class="text-amber-300 font-heading text-base">92%</span>
+                        </div>
+                        <input type="range" id="sim-lic" min="75.25" max="100" step="0.5" value="92" oninput="updateSimulator()">
+                    </div>
+                </div>
+
+                <!-- Live Calculated Results (5 Cols) -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                    <div class="bg-white/10 rounded-2xl p-5 border border-white/15 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-emerald-200 block">التحصيل التعليمي المتوقع</span>
+                            <span id="sim-acad-score" class="text-2xl font-heading font-extrabold text-white">82.33%</span>
+                            <span class="text-[11px] text-emerald-300 block">كان 59.75%</span>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-xs text-emerald-200 block">مجال نواتج التعلم</span>
+                            <span id="sim-outcomes-score" class="text-2xl font-heading font-extrabold text-amber-300">86.45%</span>
+                            <span class="text-[11px] text-emerald-300 block">كان 67.25%</span>
+                        </div>
+                    </div>
+
+                    <div id="sim-overall-box" class="bg-emerald-500/25 rounded-2xl p-6 border-2 border-amber-400 text-center space-y-2 transition-all">
+                        <span class="text-xs text-amber-200 font-bold uppercase tracking-wider block">الأداء العام المتوقع للمدرسة</span>
+                        <div class="text-4xl sm:text-5xl font-heading font-extrabold text-white" id="sim-overall-score">92.4%</div>
+                        <div id="sim-level-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-500 text-white font-bold text-sm shadow">
+                            <i class="fa-solid fa-crown text-amber-200"></i>
+                            <span>نطاق التميز (90% فأكثر)</span>
+                        </div>
+                        <p id="sim-feedback" class="text-xs text-emerald-100 pt-1">
+                            ممتاز! بهذه المستهدفات تتجاوز المدرسة عتبة التميز بـ 2.4% وتستحق التصنيف الأعلى.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Action Plan Matrix -->
+        <section id="action-matrix" class="space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-7 rounded-full bg-amber-500"></span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-heading font-bold text-slate-800">مصفوفة خطة التحسين والتطوير التنفيذية (SMART Action Plan)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">تتضمن الأهداف الذكية، البرامج الإجرائية المعتمدة على توصيات الهيئة، المسؤولين، الإطار الزمني، وتتبع التنفيذ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters & Search Bar -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
+                <div class="flex flex-col lg:flex-row gap-3 justify-between">
+                    <!-- Priority Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="priority-filters">
+                        <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#064e3b] text-white transition cursor-pointer">
+                            جميع المسارات (8)
+                        </button>
+                        <button data-filter="urgent" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-50 text-orange-800 hover:bg-orange-100 border border-orange-200 transition cursor-pointer">
+                            أولوية قصوى - الانطلاق (3)
+                        </button>
+                        <button data-filter="high" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200 transition cursor-pointer">
+                            أولوية عالية - التقدم (1)
+                        </button>
+                        <button data-filter="sustain" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+                            استدامة التميز والنماذج (4)
+                        </button>
+                    </div>
+
+                    <!-- Domain & Search -->
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="domain-filter" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium bg-slate-50 focus:outline-none focus:border-emerald-600">
+                            <option value="all">جميع المجالات الأربعة</option>
+                            <option value="نواتج التعلم">مجال نواتج التعلم</option>
+                            <option value="الإدارة المدرسية">مجال الإدارة المدرسية</option>
+                            <option value="التعليم والتعلم">مجال التعليم والتعلم</option>
+                            <option value="البيئة المدرسية">مجال البيئة المدرسية</option>
+                        </select>
+
+                        <div class="relative">
+                            <input type="text" id="search-input" placeholder="بحث برمز المؤشر أو البرنامج..." class="w-full sm:w-64 pl-3 pr-9 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:outline-none focus:border-emerald-600">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Plan Cards Container -->
+            <div id="plan-items-container" class="space-y-5">
+                <!-- Dynamically rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Official Sign-off Footer (Visible in Web & Print) -->
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm page-break-inside-avoid">
+            <h3 class="font-heading font-bold text-slate-800 text-base mb-4 border-b border-slate-100 pb-2">
+                اعتماد فريق التميز والجودة المدرسية (دورة التقويم الثانية - 2026)
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center pt-2">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-xs text-slate-500 block">إعداد ومراجعة</span>
+                    <span class="font-heading font-bold text-slate-800 text-sm block mt-1">لجنة التميز والتقويم الذاتي بالمدرسة</span>
+                    <span class="text-xs text-slate-400 block mt-4">التوقيع: ............................</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-xs text-slate-500 block">متابعة التنفيذ</span>
+                    <span class="font-heading font-bold text-slate-800 text-sm block mt-1">وكيل الشؤون التعليمية</span>
+                    <span class="text-xs text-slate-400 block mt-4">التوقيع: ............................</span>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                    <span class="text-xs text-emerald-700 block">اعتماد الخطة</span>
+                    <span class="font-heading font-bold text-[#064e3b] text-sm block mt-1">مدير مدرسة تربية الأجيال الأهلية المتوسطة</span>
+                    <span class="text-xs text-slate-500 block mt-4">التوقيع والختم: ......................</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div>
+                خطة التحسين والتطوير المدرسية (2026) — <strong class="text-white">تربية الأجيال الأهلية المتوسطة</strong> (الرقم الوزاري: 60350-S)
+            </div>
+            <div>
+                الإدارة العامة للتعليم بالمنطقة الشرقية • مستندة إلى معايير هيئة تقويم التعليم والتدريب
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. DATA MODEL: IMPROVEMENT PLAN MATRIX
+        // ==========================================
+        const improvementItems = [
+            {
+                id: '3-1-1-1',
+                code: '3-1-1-1',
+                priority: 'urgent',
+                priorityLabel: 'أولوية قصوى (الانطلاق)',
+                domain: 'نواتج التعلم',
+                standard: 'التحصيل التعليمي',
+                title: 'يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقًا للاختبارات الوطنية (نافس)',
+                initiativeName: 'مبادرة "اقرأ وارتقِ" لتعزيز الفهم القرائي',
+                currentScore: '52.545%',
+                targetScore: '80% فأكثر',
+                gap: '+27.45%',
+                smartGoal: 'رفع نسبة الطلبة المحققين للمستويات المرتفعة في مهارات الفهم القرائي في الاختبارات الوطنية (نافس) من 52.545% إلى 80% بنهاية الفصل الدراسي الثاني لعام 2026م.',
+                actions: [
+                    'تحليل بيانات نتائج الاختبارات الوطنية (نافس) السابقة بدقة لتحديد المهارات القرائية المفقودة ومقارنتها بمتوسط إدارة التعليم بالمنطقة الشرقية والمستوى الوطني.',
+                    'تطبيق اختبار تشخيصي قبلي لجميع طلاب المرحلة المتوسطة (148 طالباً) وتصنيفهم إلى مجموعات دعم (علاجية / إثرائية).',
+                    'تخصيص 15 دقيقة قرائية تفاعلية يومياً في حصص اللغة العربية والاجتماعيات لقياس مستويات الفهم (الحرفي، الاستنتاجي، الناقد، التذوقي).',
+                    'تنفيذ اختبارات محاكية إلكترونية شهرية تحاكي نماذج هيئة تقويم التعليم والتدريب وتحليل نتائجها فوراً.'
+                ],
+                owner: 'وكيل الشؤون التعليمية + قسم اللغة العربية + لجنة التحصيل الدراسي',
+                timeline: 'أسبوعي / شهري (طوال العام الدراسي 2026)',
+                kpis: 'تحسن درجات الطلاب في الاختبارات المحاكية الشهرية بنسبة 10% كل شهر + إتمام 100% من الخطط العلاجية.'
+            },
+            {
+                id: '3-1-1-2',
+                code: '3-1-1-2',
+                priority: 'urgent',
+                priorityLabel: 'أولوية قصوى (الانطلاق)',
+                domain: 'نواتج التعلم',
+                standard: 'التحصيل التعليمي',
+                title: 'يحقق المتعلمون نتائج مرتفعة في مجال الرياضيات وفقًا للاختبارات الوطنية (نافس)',
+                initiativeName: 'مبادرة "أولمبياد المهارات الرياضية وحل المسائل"',
+                currentScore: '62.745%',
+                targetScore: '82% فأكثر',
+                gap: '+19.25%',
+                smartGoal: 'رفع نسبة إتقان الطلبة لمهارات الرياضيات الأساسية وحل المشكلات في الاختبارات الوطنية من 62.745% إلى 82% خلال فصلين دراسيين.',
+                actions: [
+                    'تحليل الفجوات المهارية في نتائج نافس للرياضيات (الأعداد والعمليات، الجبر، الهندسة، الإحصاء والاحتمالات) ومقارنتها على مستوى المنطقة الشرقية والمملكة.',
+                    'إطلاق عيادات رياضية أسبوعية (حصص تقوية موجهة) للطلاب دون المستوى المتوقع وبرامج إثرائية للمتفوقين.',
+                    'تدريب المعلمين على توظيف استراتيجيات التفكير الرياضي ومسائل التفكير العليا (TIMSS / نافس) داخل الحصص الدراسية.',
+                    'إجراء 4 اختبارات محاكية شاملة وتقديم تغذية راجعة فردية لكل طالب وولي أمره.'
+                ],
+                owner: 'قسم الرياضيات + وكيل الشؤون التعليمية + المرشد الطلابي',
+                timeline: 'أسبوعي / فصلي (2026)',
+                kpis: 'ارتفاع نسبة الطلبة في المستويين المتقدم والمرتفع بالاختبارات المحاكية إلى 82% فأكثر.'
+            },
+            {
+                id: '3-1-1-3',
+                code: '3-1-1-3',
+                priority: 'urgent',
+                priorityLabel: 'أولوية قصوى (الانطلاق)',
+                domain: 'نواتج التعلم',
+                standard: 'التحصيل التعليمي',
+                title: 'يحقق المتعلمون نتائج مرتفعة في مجال العلوم وفقًا للاختبارات الوطنية (نافس)',
+                initiativeName: 'مبادرة "المستكشف العلمي والاستقصاء المخبري"',
+                currentScore: '64.4575%',
+                targetScore: '85% فأكثر',
+                gap: '+20.54%',
+                smartGoal: 'زيادة نسبة الطلاب المحققين لمستويات الأداء المرتفعة في مجال العلوم بالاختبارات الوطنية من 64.4575% إلى 85% بنهاية العام الدراسي 2026م.',
+                actions: [
+                    'مقارنة أداء المدرسة في مجالات العلوم (علوم الحياة، العلوم الفيزيائية، علوم الأرض والفضاء) مع متوسطات إدارة التعليم والمستوى الوطني وبناء مصفوفة معالجة.',
+                    'استثمار جاهزية المعامل المدرسية المتميزة (98.5%) في ربط المفاهيم النظرية بالتجارب العملية والاستقصاء العلمي.',
+                    'إعداد حقائب تدريبية تفاعلية رقمية تحاكي أسئلة التفسير العلمي وتصميم التجارب في اختبارات نافس.',
+                    'تنظيم مسابقات علمية دورية بين الفصول لتحفيز دافعية المتعلمين نحو التفوق في العلوم.'
+                ],
+                owner: 'قسم العلوم + محضر المختبر + وكيل الشؤون التعليمية',
+                timeline: 'نصف شهري / فصلي (2026)',
+                kpis: 'تنفيذ 100% من التجارب الاستقصائية المستهدفة + تحقيق 85% في الاختبارات المحاكية للعلوم.'
+            },
+            {
+                id: '1-4-1-4',
+                code: '1-4-1-4',
+                priority: 'high',
+                priorityLabel: 'أولوية عالية (التقدم)',
+                domain: 'الإدارة المدرسية',
+                standard: 'التطوير المؤسسي',
+                title: 'تدعم المدرسة منسوبيها للحصول على الرخصة المهنية، وتتابعها',
+                initiativeName: 'مبادرة "التمكين المهني والتأهيل للرخصة المهنية"',
+                currentScore: '75.25%',
+                targetScore: '92% فأكثر',
+                gap: '+16.75%',
+                smartGoal: 'رفع نسبة منسوبي الهيئة التعليمية الحاصلين على الرخصة المهنية السارية وتدرجهم في الرتب المهنية (متقدم/خبير) من 75.25% إلى 92% بنهاية عام 2026م.',
+                actions: [
+                    'حصر بيانات جميع المعلمين وتصنيفهم حسب حالة الرخصة المهنية (غير مجتاز، قيد التجديد، ممارس، متقدم، خبير).',
+                    'عقد ورش عمل تدريبية داخلية (مجتمعات تعلم مهنية) لمراجعة المعايير التربوية العامة والتخصصية لاختبارات الرخصة المهنية.',
+                    'تقديم حوافز مادية ومعنوية للمعلمين المجتازين للرخصة أو المترقين لرتب متقدمة وخبيرة.',
+                    'متابعة مواعيد التسجيل والاختبار لدى هيئة تقويم التعليم والتدريب وتفريغ المعلمين أيام الاختبار.'
+                ],
+                owner: 'مدير المدرسة + لجنة التطوير المهني والجودة',
+                timeline: 'شهري / فصلي (وفق مواعيد اختبارات الهيئة 2026)',
+                kpis: 'حصول 92% فأكثر من المعلمين على الرخصة المهنية + ارتفاع نسبة رتبتي (متقدم/خبير) بنسبة 25%.'
+            },
+            {
+                id: '1-1-1-2',
+                code: '1-1-1-2 & 1-4-1-7',
+                priority: 'sustain',
+                priorityLabel: 'استدامة التميز (94.75% - 95.75%)',
+                domain: 'الإدارة المدرسية',
+                standard: 'التخطيط والتطوير المؤسسي',
+                title: 'متابعة تنفيذ الخطة التشغيلية وخطة التحسين المبنية على نتائج التقويم المدرسي',
+                initiativeName: 'برنامج "حوكمة الأداء المدرسي ولوحة المتابعة الذكية"',
+                currentScore: '95.25%',
+                targetScore: '98% فأكثر',
+                gap: 'استدامة التميز',
+                smartGoal: 'ضمان تنفيذ 100% من برامج خطة التحسين والتطوير المدرسي في مواعيدها المحددة ورفع مؤشرات التخطيط والتطوير المؤسسي إلى 98% استعداداً للتقويم الخارجي.',
+                actions: [
+                    'عقد اجتماع شهري للجنة التميز والجودة لمراجعة نسب إنجاز مبادرات خطة التحسين وتذليل العقبات.',
+                    'توثيق كافة الشواهد الرقمية والملفات الإجرائية وفق معايير هيئة تقويم التعليم والتدريب في مستودع رقمي موحد.',
+                    'إشراك المعلمين وأولياء الأمور في تقويم البرامج التطويرية وتحديث الخطة التشغيلية بمرونة.'
+                ],
+                owner: 'مدير المدرسة + منسق التقويم الذاتي والجودة',
+                timeline: 'شهري (مستمر طوال 2026)',
+                kpis: 'تحديث شهري للوحة مؤشرات الأداء + اكتمال ملفات الشواهد بنسبة 100% قبل التقويم الخارجي.'
+            },
+            {
+                id: '2-1-1-4',
+                code: '2-1-1-1 إلى 2-1-1-9',
+                priority: 'sustain',
+                priorityLabel: 'استدامة التميز (98.25%)',
+                domain: 'التعليم والتعلم',
+                standard: 'بناء خبرات التعلم',
+                title: 'استدامة التميز في تفعيل التقنية الرقمية وتنويع استراتيجيات التعلم ودعم الموهوبين وذوي الإعاقة',
+                initiativeName: 'مبادرة "الفصول الرقمية الذكية والتعلم المتمايز"',
+                currentScore: '98.75%',
+                targetScore: '99.5% فأكثر',
+                gap: 'استدامة التميز',
+                smartGoal: 'الحفاظ على مستوى التميز الفائق في معيار بناء خبرات التعلم (98.75%) وتوظيف التقنية الرقمية (99.25%) لخدمة رفع نواتج التعلم في المواد الأساسية.',
+                actions: [
+                    'توجيه أدوات التقنية الرقمية والمنصات التفاعلية لخدمة التدريب على مهارات القراءة والرياضيات والعلوم.',
+                    'توثيق الخطط التربوية الفردية للطلبة ذوي الإعاقة والبرامج الإثرائية للموهوبين وقياس أثرها الدراسي.',
+                    'تنظيم زيارات تبادلية بين المعلمين لنقل الممارسات التدريسية المتميزة التي حققت 99.5% في المهارات العاطفية والاجتماعية.'
+                ],
+                owner: 'وكيل الشؤون التعليمية + المشرفون التربويون + معلمو المواد',
+                timeline: 'أسبوعي / فصلي',
+                kpis: 'تنفيذ 100% من الحصص النموذجية الرقمية + قياس أثر البرامج الإثرائية على درجات الطلاب.'
+            },
+            {
+                id: '2-2-1-3',
+                code: '2-2-1-1 إلى 2-2-1-4',
+                priority: 'sustain',
+                priorityLabel: 'استدامة التميز (97.25%)',
+                domain: 'التعليم والتعلم',
+                standard: 'تقويم التعلم',
+                title: 'توظيف تحليل نتائج التقويم وتقديم التغذية الراجعة المستمرة للمتعلمين وأولياء الأمور',
+                initiativeName: 'مبادرة "التقويم من أجل التعلم والشراكة الأسرية"',
+                currentScore: '97.25%',
+                targetScore: '99% فأكثر',
+                gap: 'استدامة التميز',
+                smartGoal: 'تحويل نتائج التقويم البنائي والختامي إلى خطط تدخل سريعة وتقديم تقارير تغذية راجعة دورية لـ 100% من أولياء الأمور.',
+                actions: [
+                    'إرسال بطاقة أداء تشخيصية شهرية لكل ولي أمر توضح مستوى ابنه في مهارات القراءة والرياضيات والعلوم.',
+                    'عقد لقاءات دورية مع أولياء أمور الطلاب ذوي التحصيل المنخفض لبناء شراكة علاجية بين البيت والمدرسة.',
+                    'تدريب الطلاب على مهارات التقويم الذاتي وتحديد جوانب القوة والضعف في أدائهم.'
+                ],
+                owner: 'وكيل الشؤون التعليمية + المرشد الطلابي + رائد الشراكة المجتمعية',
+                timeline: 'شهري',
+                kpis: 'نسبة تواصل وتفاعل أولياء الأمور مع تقارير التغذية الراجعة تتجاوز 90%.'
+            },
+            {
+                id: '4-2-1-3',
+                code: '4-2-1-3 & 4-1-1-3',
+                priority: 'sustain',
+                priorityLabel: 'نموذج مرجعي (100%)',
+                domain: 'البيئة المدرسية',
+                standard: 'المبنى المدرسي والأمن والسلامة',
+                title: 'استدامة التميز الكامل في نظافة المبنى المدرسي (100%) وجاهزية الفصول والمعامل (98.5%)',
+                initiativeName: 'مبادرة "البيئة المدرسية الآمنة والمستدامة"',
+                currentScore: '100%',
+                targetScore: '100%',
+                gap: 'نموذج مرجعي',
+                smartGoal: 'المحافظة على تحقيق 100% في نظافة المبنى المدرسي ومرافقه و98.5% فأكثر في متطلبات الأمن والسلامة وتجهيز المعامل طوال عام 2026م.',
+                actions: [
+                    'الاستمرار في تطبيق قوائم الفحص اليومي لنظافة المرافق والفصول ودورات المياه والمقصف المدرسي.',
+                    'تنفيذ خطط الإخلاء الوهمية الفصلية وفحص طفايات الحريق ومخارج الطوارئ والتأكد من تهيئة الوصول الشامل لذوي الإعاقة.',
+                    'توثيق تجربة المدرسة في البيئة المدرسية كقصة نجاح وتبادلها مع مدارس المنطقة الشرقية.'
+                ],
+                owner: 'وكيل الشؤون المدرسية + منسق الأمن والسلامة',
+                timeline: 'يومي / أسبوعي',
+                kpis: 'صفر ملاحظات في تقارير الأمن والسلامة والنظافة الدورية.'
+            }
+        ];
+
+        // ==========================================
+        // 2. STATE MANAGEMENT (LOCAL STORAGE)
+        // ==========================================
+        const STORAGE_KEY = 'tarbiat_alajyal_improvement_plan_2026';
+        let savedState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+            updateCompletionStats();
+        }
+
+        function getStatus(id) {
+            return savedState[id]?.status || 'not_started';
+        }
+
+        function getNote(id) {
+            return savedState[id]?.note || '';
+        }
+
+        function updateStatus(id, newStatus) {
+            if (!savedState[id]) savedState[id] = {};
+            savedState[id].status = newStatus;
+            saveState();
+            renderPlanItems();
+        }
+
+        function updateNote(id, newNote) {
+            if (!savedState[id]) savedState[id] = {};
+            savedState[id].note = newNote;
+            saveState();
+        }
+
+        function resetProgress() {
+            savedState = {};
+            localStorage.removeItem(STORAGE_KEY);
+            updateCompletionStats();
+            renderPlanItems();
+        }
+
+        function updateCompletionStats() {
+            const total = improvementItems.length;
+            let completed = 0;
+            let inProgress = 0;
+            improvementItems.forEach(item => {
+                const st = getStatus(item.id);
+                if (st === 'completed') completed++;
+                else if (st === 'in_progress') inProgress++;
+            });
+            const percent = Math.round(((completed + inProgress * 0.5) / total) * 100);
+            document.getElementById('completion-rate-text').textContent = `${percent}% (${completed} مكتمل، ${inProgress} قيد التنفيذ من ${total})`;
+        }
+
+        // ==========================================
+        // 3. RENDER ACTION PLAN CARDS
+        // ==========================================
+        let currentPriorityFilter = 'all';
+        let currentDomainFilter = 'all';
+        let currentSearchQuery = '';
+
+        function getStatusBadgeHTML(status) {
+            if (status === 'completed') {
+                return '<span class="badge-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check"></i> مكتمل</span>';
+            }
+            if (status === 'in_progress') {
+                return '<span class="badge-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-spinner fa-spin"></i> قيد التنفيذ</span>';
+            }
+            return '<span class="badge-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600"><i class="fa-regular fa-clock"></i> لم يبدأ</span>';
+        }
+
+        function getPriorityStyle(priority) {
+            switch (priority) {
+                case 'urgent':
+                    return {
+                        border: 'border-r-4 border-r-orange-500',
+                        badge: 'bg-orange-100 text-orange-800',
+                        scoreColor: 'text-orange-600'
+                    };
+                case 'high':
+                    return {
+                        border: 'border-r-4 border-r-sky-600',
+                        badge: 'bg-sky-100 text-sky-800',
+                        scoreColor: 'text-sky-700'
+                    };
+                default:
+                    return {
+                        border: 'border-r-4 border-r-emerald-600',
+                        badge: 'bg-emerald-100 text-emerald-800',
+                        scoreColor: 'text-emerald-700'
+                    };
+            }
+        }
+
+        function renderPlanItems() {
+            const container = document.getElementById('plan-items-container');
+            const filtered = improvementItems.filter(item => {
+                const matchPriority = currentPriorityFilter === 'all' || item.priority === currentPriorityFilter;
+                const matchDomain = currentDomainFilter === 'all' || item.domain === currentDomainFilter;
+                const q = currentSearchQuery.trim().toLowerCase();
+                const matchSearch = !q ||
+                    item.code.toLowerCase().includes(q) ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.initiativeName.toLowerCase().includes(q) ||
+                    item.owner.toLowerCase().includes(q);
+                return matchPriority && matchDomain && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                        <p class="font-heading font-bold text-slate-700">لا توجد مبادرات تطابق خيارات التصفية الحالية</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const style = getPriorityStyle(item.priority);
+                const status = getStatus(item.id);
+                const note = getNote(item.id);
+
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden page-break-inside-avoid ${style.border}">
+                    <!-- Card Header -->
+                    <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-50/50">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#064e3b] text-white font-heading font-bold text-xs" dir="ltr">${item.code}</span>
+                                <span class="badge-print px-2.5 py-1 rounded-lg text-xs font-extrabold ${style.badge}">${item.priorityLabel}</span>
+                                <span class="text-xs font-bold text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">${item.domain} • ${item.standard}</span>
+                            </div>
+                            <h3 class="font-heading font-extrabold text-base sm:text-lg text-slate-900">${item.initiativeName}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium">${item.title}</p>
+                        </div>
+
+                        <!-- Scores Pill -->
+                        <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 shrink-0 self-start lg:self-center">
+                            <div class="text-center px-2">
+                                <span class="text-[11px] text-slate-400 block">الحالي</span>
+                                <span class="font-heading font-extrabold text-base sm:text-lg ${style.scoreColor}">${item.currentScore}</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-left text-slate-300"></i>
+                            <div class="text-center px-2">
+                                <span class="text-[11px] text-slate-400 block">المستهدف</span>
+                                <span class="font-heading font-extrabold text-base sm:text-lg text-emerald-700">${item.targetScore}</span>
+                            </div>
+                            <div class="border-r border-slate-200 pr-3 text-center">
+                                <span class="text-[11px] text-slate-400 block">الأثر</span>
+                                <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">${item.gap}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-5 sm:p-6 space-y-5">
+                        <!-- SMART Goal -->
+                        <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-4">
+                            <span class="text-xs font-extrabold text-[#064e3b] flex items-center gap-1.5 mb-1">
+                                <i class="fa-solid fa-bullseye text-amber-600"></i>
+                                الهدف الذكي (SMART Goal):
+                            </span>
+                            <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${item.smartGoal}</p>
+                        </div>
+
+                        <!-- Action Steps -->
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-heading font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-emerald-700"></i>
+                                الإجراءات والبرامج التنفيذية (وفق توصيات هيئة تقويم التعليم والتدريب):
+                            </h4>
+                            <ul class="space-y-2">
+                                ${item.actions.map((act, idx) => `
+                                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                        <span class="leading-relaxed">${act}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Metadata Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-slate-400 font-bold block mb-1"><i class="fa-solid fa-user-gear text-emerald-700 ml-1"></i> الجهة المسؤولة:</span>
+                                <span class="text-slate-800 font-bold">${item.owner}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-slate-400 font-bold block mb-1"><i class="fa-regular fa-calendar-check text-amber-600 ml-1"></i> الإطار الزمني:</span>
+                                <span class="text-slate-800 font-bold">${item.timeline}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-slate-400 font-bold block mb-1"><i class="fa-solid fa-chart-simple text-sky-700 ml-1"></i> مؤشر قياس الأداء (KPI):</span>
+                                <span class="text-slate-800 font-bold">${item.kpis}</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Tracking & Notes Bar -->
+                        <div class="pt-3 border-t border-slate-200/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50/80 p-3.5 rounded-xl">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-slate-600">حالة التنفيذ:</span>
+                                ${getStatusBadgeHTML(status)}
+                                <div class="flex items-center gap-1 mr-2 no-print">
+                                    <button onclick="updateStatus('${item.id}', 'not_started')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${status === 'not_started' ? 'bg-slate-700 text-white border-slate-700' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'} cursor-pointer">لم يبدأ</button>
+                                    <button onclick="updateStatus('${item.id}', 'in_progress')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${status === 'in_progress' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'} cursor-pointer">قيد التنفيذ</button>
+                                    <button onclick="updateStatus('${item.id}', 'completed')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${status === 'completed' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50'} cursor-pointer">مكتمل</button>
+                                </div>
+                            </div>
+
+                            <div class="flex-1 md:max-w-md no-print">
+                                <input type="text"
+                                    value="${note.replace(/"/g, '&quot;')}"
+                                    onchange="updateNote('${item.id}', this.value)"
+                                    placeholder="أضف ملاحظة متابعة أو رابط شواهد..."
+                                    class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 focus:outline-none focus:border-emerald-600">
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Filter Event Listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-[#064e3b]', 'text-white');
+                    if (b.dataset.filter === 'urgent') b.classList.add('bg-orange-50', 'text-orange-800');
+                    else if (b.dataset.filter === 'high') b.classList.add('bg-sky-50', 'text-sky-800');
+                    else if (b.dataset.filter === 'sustain') b.classList.add('bg-emerald-50', 'text-emerald-800');
+                    else b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.remove('bg-orange-50', 'text-orange-800', 'bg-sky-50', 'text-sky-800', 'bg-emerald-50', 'text-emerald-800', 'bg-slate-100', 'text-slate-700');
+                btn.classList.add('bg-[#064e3b]', 'text-white');
+                currentPriorityFilter = btn.dataset.filter;
+                renderPlanItems();
+            });
+        });
+
+        document.getElementById('domain-filter').addEventListener('change', (e) => {
+            currentDomainFilter = e.target.value;
+            renderPlanItems();
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            renderPlanItems();
+        });
+
+        // ==========================================
+        // 4. WHAT-IF PERFORMANCE SIMULATOR
+        // ==========================================
+        function updateSimulator() {
+            const read = parseFloat(document.getElementById('sim-read').value);
+            const math = parseFloat(document.getElementById('sim-math').value);
+            const sci = parseFloat(document.getElementById('sim-sci').value);
+            const lic = parseFloat(document.getElementById('sim-lic').value);
+
+            document.getElementById('sim-val-read').textContent = read + '%';
+            document.getElementById('sim-val-math').textContent = math + '%';
+            document.getElementById('sim-val-sci').textContent = sci + '%';
+            document.getElementById('sim-val-lic').textContent = lic + '%';
+
+            // 1. Academic Achievement Standard (average of Reading, Math, Science)
+            const acadAvg = (read + math + sci) / 3;
+            document.getElementById('sim-acad-score').textContent = acadAvg.toFixed(2) + '%';
+
+            // 2. Learning Outcomes Domain (Weighted: Academic Achievement ~80% weight + Personal/Social 97.5% ~20% weight to match 67.25% baseline)
+            // Baseline check: 59.75 * 0.8 + 97.5 * 0.2 = 47.8 + 19.5 = 67.3% (~67.25%)
+            const outcomesScore = (acadAvg * 0.80) + (97.5 * 0.20);
+            document.getElementById('sim-outcomes-score').textContent = outcomesScore.toFixed(2) + '%';
+
+            // 3. School Admin Domain (Baseline 94.25% with Lic at 75.25%; delta from Lic across 5 standards)
+            const licDelta = (lic - 75.25) / 35; // proportional impact on Admin domain
+            const adminScore = Math.min(100, 94.25 + licDelta);
+
+            // 4. Overall School Score (Baseline: Admin 94.25, Teaching 98.25, Outcomes 67.25, Env 97.75 -> Avg = 89.37 -> rounded/weighted 88%)
+            const baselineRawAvg = (94.25 + 98.25 + 67.25 + 97.75) / 4; // 89.375
+            const calibrationOffset = 88.0 - baselineRawAvg; // -1.375
+            const newRawAvg = (adminScore + 98.25 + outcomesScore + 97.75) / 4;
+            const overallScore = Math.min(100, Math.max(88, newRawAvg + calibrationOffset));
+
+            document.getElementById('sim-overall-score').textContent = overallScore.toFixed(1) + '%';
+
+            const badge = document.getElementById('sim-level-badge');
+            const feedback = document.getElementById('sim-feedback');
+            const box = document.getElementById('sim-overall-box');
+
+            if (overallScore >= 90) {
+                badge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-500 text-white font-bold text-sm shadow';
+                badge.innerHTML = '<i class="fa-solid fa-crown text-amber-200"></i> <span>نطاق التميز (90% فأكثر)</span>';
+                box.className = 'bg-emerald-500/25 rounded-2xl p-6 border-2 border-amber-400 text-center space-y-2 transition-all';
+                feedback.textContent = `ممتاز! بهذه المستهدفات تتجاوز المدرسة عتبة التميز بـ ${(overallScore - 90).toFixed(1)}% وتحقق التصنيف الأعلى.`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-sky-500 text-white font-bold text-sm shadow';
+                badge.innerHTML = '<i class="fa-solid fa-arrow-trend-up"></i> <span>نطاق التقدم (75% - أقل من 90%)</span>';
+                box.className = 'bg-sky-500/20 rounded-2xl p-6 border-2 border-sky-300 text-center space-y-2 transition-all';
+                feedback.textContent = `يتبقى ${(90 - overallScore).toFixed(1)}% فقط للوصول إلى نطاق التميز. ارفع مستهدفات القراءة والرياضيات أكثر.`;
+            }
+        }
+
+        function applyTargetPreset() {
+            document.getElementById('sim-read').value = 80;
+            document.getElementById('sim-math').value = 82;
+            document.getElementById('sim-sci').value = 85;
+            document.getElementById('sim-lic').value = 92;
+            updateSimulator();
+        }
+
+        function resetSimulator() {
+            document.getElementById('sim-read').value = 52.55;
+            document.getElementById('sim-math').value = 62.75;
+            document.getElementById('sim-sci').value = 64.46;
+            document.getElementById('sim-lic').value = 75.25;
+            updateSimulator();
+        }
+
+        // ==========================================
+        // 5. CHART.JS COMPARISON VISUALIZATION
+        // ==========================================
+        function initComparisonChart() {
+            const ctx = document.getElementById('gapComparisonChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'القراءة (3-1-1-1)',
+                        'الرياضيات (3-1-1-2)',
+                        'العلوم (3-1-1-3)',
+                        'الرخصة المهنية (1-4-1-4)',
+                        'مجال نواتج التعلم',
+                        'الأداء العام للمدرسة'
+                    ],
+                    datasets: [
+                        {
+                            label: 'الوضع الحالي (2026)',
+                            data: [52.55, 62.75, 64.46, 75.25, 67.25, 88.0],
+                            backgroundColor: '#f59e0b',
+                            borderRadius: 8,
+                            barPercentage: 0.65
+                        },
+                        {
+                            label: 'المستهدف بالخطة',
+                            data: [80.0, 82.0, 85.0, 92.0, 86.45, 92.4],
+                            backgroundColor: '#047857',
+                            borderRadius: 8,
+                            barPercentage: 0.65
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            rtl: true,
+                            textDirection: 'rtl',
+                            callbacks: {
+                                label: (context) => `${context.dataset.label}: ${context.parsed.y}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: (val) => val + '%',
+                                font: { family: 'Tajawal', weight: 'bold' }
+                            },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        x: {
+                            ticks: {
+                                font: { family: 'Tajawal', weight: 'bold', size: 12 }
+                            },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize App on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCompletionStats();
+            renderPlanItems();
+            updateSimulator();
+            initComparisonChart();
+        });
+    </script>
+</body>
+</html>
